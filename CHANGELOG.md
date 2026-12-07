@@ -2,6 +2,17 @@
 
 All notable changes to Argus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). While Argus is pre-1.0, a minor version adds features and a patch version only fixes. Sections are added by the release workflow from `.changes/<version>.md`; see `docs/RELEASING.md`.
 
+## [0.6.0] - 2026-12-07
+
+### Added
+
+- **Review a branch with someone else's criteria (`skillFrom`).** `POST /api/review-branch` accepts `"skillFrom": "<username>"` (CLI: `review-branch --skill-from <username>`), so an author can check a branch against the designated reviewer's skill and severity/confidence thresholds before opening the MR. Only the skill and thresholds are borrowed: the engine, model, Claude token, language, limits, queue and the record stay the caller's. Any approved, enabled user can be named; the result reports `skill_from`, is kept separate from your own branch reviews and is never attached to an MR. `GET /api/branch-status` takes a matching `skill_from` parameter.
+- `ARGUS_SKILL_FROM` (`on` by default) lets the operator turn the feature off; requests then get `403 skill_from_disabled`.
+
+### Fixed
+
+- Branch reviews find the ticket key in a lower-case branch name (for example `fix/proj-720-x`), so the requirement text reaches the review; version-like suffixes are skipped.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added
